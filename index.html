@@ -1,126 +1,120 @@
-<!DOCTYPE html>
-<html class="dark scroll-smooth" lang="id">
-<head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>CV Profesional - Memet Hariyadi Christian, S.T</title>
-    
-    <!-- Tailwind CSS with Plugins -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
-    
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+<!-- Font & Library Pendukung -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#4ade80",
-                        "primary-glow": "rgba(74, 222, 128, 0.15)",
-                        "primary-deep": "#064e3b",
-                        "surface-card": "#121812",
-                        "surface-card-hover": "#1a2419",
-                        "surface-bg": "#070907",
-                        "accent-border": "#1e291b",
-                        "text-muted": "#94a3b8"
-                    },
-                    fontFamily: {
-                        sans: ["Plus Jakarta Sans", "sans-serif"],
-                        mono: ["JetBrains Mono", "monospace"]
-                    }
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        important: "#cv-mhc-wp-wrapper",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#4ade80",
+                    "primary-glow": "rgba(74, 222, 128, 0.15)",
+                    "primary-deep": "#064e3b",
+                    "surface-card": "#121812",
+                    "surface-card-hover": "#1a2419",
+                    "surface-bg": "#070907",
+                    "accent-border": "#1e291b",
+                    "text-muted": "#94a3b8"
+                },
+                fontFamily: {
+                    sans: ["Plus Jakarta Sans", "sans-serif"],
+                    mono: ["JetBrains Mono", "monospace"]
                 }
             }
         }
-    </script>
+    }
+</script>
+
+<style>
+    /* Isolasi agar tidak bentrok dengan tema WordPress */
+    #cv-mhc-wp-wrapper {
+        background-color: #070907;
+        background-image: 
+            radial-gradient(circle at 15% 10%, rgba(20, 83, 45, 0.25) 0%, transparent 45%),
+            radial-gradient(circle at 85% 85%, rgba(6, 78, 59, 0.2) 0%, transparent 45%);
+        color: #e2e8f0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #cv-mhc-wp-wrapper * {
+        box-sizing: border-box;
+    }
+
+    #cv-mhc-wp-wrapper a {
+        text-decoration: none;
+    }
+
+    /* Glassmorphism Effects */
+    #cv-mhc-wp-wrapper .glass-panel {
+        background: rgba(18, 24, 18, 0.75);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
     
-    <style>
-        body {
-            background-color: #070907;
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(20, 83, 45, 0.2) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(6, 78, 59, 0.15) 0%, transparent 40%);
-            background-attachment: fixed;
-            color: #e2e8f0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+    #cv-mhc-wp-wrapper .glass-header {
+        background: rgba(7, 9, 7, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
 
-        /* Custom Scrollbars */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #070907;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e291b;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #4ade80;
-        }
+    /* Glow Animations */
+    @keyframes pulseGlowWp {
+        0%, 100% { opacity: 0.4; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(1.05); }
+    }
+    #cv-mhc-wp-wrapper .animate-glow {
+        animation: pulseGlowWp 6s ease-in-out infinite;
+    }
 
-        /* Glassmorphism Effects */
-        .glass-panel {
-            background: rgba(18, 24, 18, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        
-        .glass-header {
-            background: rgba(7, 9, 7, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
+    /* Card Hover Effects */
+    #cv-mhc-wp-wrapper .modern-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #cv-mhc-wp-wrapper .modern-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(74, 222, 128, 0.35);
+        box-shadow: 0 12px 30px -10px rgba(74, 222, 128, 0.15);
+    }
 
-        /* Glow Animations */
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.4; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.05); }
-        }
-        .animate-glow {
-            animation: pulseGlow 6s ease-in-out infinite;
-        }
+    /* Custom Scrollbar untuk Tab Horizontal */
+    #cv-mhc-wp-wrapper .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+    #cv-mhc-wp-wrapper .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
 
-        /* Card Hover Effects */
-        .modern-card {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .modern-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(74, 222, 128, 0.3);
-            box-shadow: 0 12px 30px -10px rgba(74, 222, 128, 0.1);
-        }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-primary/30 selection:text-primary">
+<div id="cv-mhc-wp-wrapper" class="dark antialiased selection:bg-primary/30 selection:text-primary">
 
     <!-- Top Glass Navigation Bar -->
-    <header class="glass-header sticky top-0 z-50 px-6 lg:px-16 py-4 flex items-center justify-between transition-all">
+    <div class="glass-header px-6 lg:px-12 py-4 flex items-center justify-between transition-all">
         <div class="flex items-center gap-4">
             <div class="p-2 bg-neutral-900/80 rounded-xl border border-accent-border shadow-inner flex items-center justify-center">
                 <i data-lucide="shield-check" class="w-6 h-6 text-primary"></i>
             </div>
             <div>
-                <span class="text-[10px] font-mono tracking-widest text-primary uppercase font-bold block">Digital CV ASN</span>
-                <h1 class="text-xs lg:text-sm font-extrabold text-white tracking-wide">Pemerintah Kota Palangka Raya</h1>
+                <span class="text-[10px] font-mono tracking-widest text-primary uppercase font-bold block leading-tight">Digital CV ASN</span>
+                <span class="text-xs lg:text-sm font-extrabold text-white tracking-wide block">Pemerintah Kota Palangka Raya</span>
             </div>
         </div>
-    </header>
+    </div>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-10">
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-10">
 
         <!-- Hero Profile Card -->
         <section class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
-            <!-- Background Glow Decor -->
             <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none animate-glow"></div>
             <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-900/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -137,14 +131,14 @@
                     </div>
 
                     <div class="space-y-2">
-                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Memet Hariyadi Christian, S.T</h2>
-                        <p class="text-primary font-mono text-sm sm:text-base font-semibold tracking-wide flex items-center gap-2">
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight m-0 leading-tight">Memet Hariyadi Christian, S.T</h2>
+                        <p class="text-primary font-mono text-sm sm:text-base font-semibold tracking-wide flex items-center gap-2 m-0">
                             <i data-lucide="cpu" class="w-4 h-4"></i> Penata Kelola Sistem dan Teknologi Informasi
                         </p>
                     </div>
 
-                    <p class="text-sm text-text-muted leading-relaxed max-w-2xl">
-                    " Memang tidak semua bisa kita miliki, tapi segalanya bisa kita syukuri "
+                    <p class="text-sm text-text-muted leading-relaxed max-w-2xl m-0">
+                        " Memang tidak semua bisa kita miliki, tapi segalanya bisa kita syukuri "
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -175,7 +169,7 @@
                     <div class="relative group">
                         <div class="absolute -inset-1.5 bg-gradient-to-tr from-primary to-emerald-800 rounded-2xl blur-md opacity-30 group-hover:opacity-75 transition duration-500"></div>
                         <div class="w-44 h-56 sm:w-48 sm:h-64 rounded-2xl border-2 border-accent-border p-2 bg-neutral-950 relative overflow-hidden shadow-2xl">
-                            <img class="w-full h-full object-cover rounded-xl grayscale-[15%] group-hover:grayscale-0 transition-all duration-500" alt="Foto Resmi ASN" src="https://lh3.googleusercontent.com/d/1nEoFOq5H6eD-P-2iFeB42DXCdLlShQ5X"/>
+                            <img class="w-full h-full object-cover rounded-xl grayscale-[15%] group-hover:grayscale-0 transition-all duration-500 m-0" alt="Foto Resmi ASN" src="https://lh3.googleusercontent.com/d/1nEoFOq5H6eD-P-2iFeB42DXCdLlShQ5X"/>
                         </div>
                     </div>
                 </div>
@@ -184,22 +178,22 @@
 
         <!-- Interactive Section Filters/Tabs -->
         <div class="flex items-center justify-start overflow-x-auto py-2 gap-2 border-b border-accent-border/60 scrollbar-none">
-            <button onclick="filterSection('all')" id="btn-all" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-primary text-neutral-950 shadow-md shrink-0 flex items-center gap-2">
+            <button type="button" onclick="wpCvFilterSection('all')" id="wp-btn-all" class="wp-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-primary text-neutral-950 shadow-md shrink-0 flex items-center gap-2 border-0 cursor-pointer">
                 <i data-lucide="layout-grid" class="w-4 h-4"></i> Semua Bagian
             </button>
-            <button onclick="filterSection('portfolio')" id="btn-portfolio" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2">
+            <button type="button" onclick="wpCvFilterSection('portfolio')" id="wp-btn-portfolio" class="wp-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2 cursor-pointer">
                 <i data-lucide="terminal" class="w-4 h-4"></i> Portfolio
             </button>
-            <button onclick="filterSection('pribadi')" id="btn-pribadi" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2">
+            <button type="button" onclick="wpCvFilterSection('pribadi')" id="wp-btn-pribadi" class="wp-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2 cursor-pointer">
                 <i data-lucide="user" class="w-4 h-4"></i> Identitas Diri
             </button>
-            <button onclick="filterSection('pendidikan')" id="btn-pendidikan" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2">
+            <button type="button" onclick="wpCvFilterSection('pendidikan')" id="wp-btn-pendidikan" class="wp-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2 cursor-pointer">
                 <i data-lucide="graduation-cap" class="w-4 h-4"></i> Pendidikan
             </button>
-            <button onclick="filterSection('jabatan')" id="btn-jabatan" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2">
+            <button type="button" onclick="wpCvFilterSection('jabatan')" id="wp-btn-jabatan" class="wp-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2 cursor-pointer">
                 <i data-lucide="briefcase" class="w-4 h-4"></i> Jabatan & Karier
             </button>
-            <button onclick="filterSection('diklat')" id="btn-diklat" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2">
+            <button type="button" onclick="wpCvFilterSection('diklat')" id="wp-btn-diklat" class="wp-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-surface-card hover:bg-neutral-800 text-gray-300 border border-accent-border shrink-0 flex items-center gap-2 cursor-pointer">
                 <i data-lucide="award" class="w-4 h-4"></i> Diklat & Sertifikasi
             </button>
         </div>
@@ -207,21 +201,20 @@
         <div class="space-y-12">
 
             <!-- Section: Portfolio / Project IT -->
-            <section class="cv-section space-y-6 scroll-mt-24" data-category="portfolio" id="section-portfolio">
+            <section class="wp-cv-section space-y-6" data-category="portfolio">
                 <div class="flex items-center justify-between border-b border-accent-border pb-3">
                     <div class="flex items-center gap-3">
                         <div class="p-2 bg-primary/10 rounded-lg border border-primary/20 text-primary">
                             <i data-lucide="terminal" class="w-5 h-5"></i>
                         </div>
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono">Portfolio & Karya Inovasi Teknologi Informasi</h3>
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono m-0">Portfolio & Karya Inovasi Teknologi Informasi</h3>
                     </div>
-                    <span class="text-xs text-text-muted font-mono hidden sm:inline">10 Featured Systems</span>
+                    <span class="text-xs text-text-muted font-mono hidden sm:inline">11 Featured Systems</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Project 1 -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -231,12 +224,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kab. Katingan
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Monitoring Hotspot Terpadu Karhutla Kabupaten Katingan
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Sistem pemantauan titik panas (hotspot) terpadu skala kabupaten mencakup 13 Kecamatan, 154 Desa, dan 7 Kelurahan untuk mitigasi dini bencana kebakaran hutan dan lahan.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Monitoring Hotspot Terpadu Karhutla Kabupaten Katingan</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Sistem pemantauan titik panas (hotspot) terpadu skala kabupaten mencakup 13 Kecamatan, 154 Desa, dan 7 Kelurahan untuk mitigasi dini bencana kebakaran hutan dan lahan.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">GIS Mapping</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Real-time Data</span>
@@ -245,16 +234,14 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://mhc-media.github.io/hotspot-karhutla-katingan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://mhc-media.github.io/hotspot-karhutla-katingan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Project 2 -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -264,12 +251,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kec. Rakumpit
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Dashboard Siaga Kebakaran Hutan dan Lahan Kecamatan Rakumpit
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Dashboard operasional pos lapangan (Poslap) terpadu tingkat kecamatan untuk koordinasi cepat penanganan darurat dan monitoring titik api wilayah Rakumpit.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Dashboard Siaga Kebakaran Hutan dan Lahan Kecamatan Rakumpit</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Dashboard operasional pos lapangan (Poslap) terpadu tingkat kecamatan untuk koordinasi cepat penanganan darurat dan monitoring titik api wilayah Rakumpit.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Tactical Map</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Poslap Integration</span>
@@ -278,16 +261,14 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://kelurahanpagerpky-app.github.io/dashboard-karhutla-rakumpit/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://kelurahanpagerpky-app.github.io/dashboard-karhutla-rakumpit/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Project 3 -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -297,12 +278,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kelurahan Pager
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Sistem Penyusunan & Arsip Keputusan Elektronik Kelurahan Pager (SIPAKEM)
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Sistem informasi pelayanan pembuatan Surat Keputusan (SK) secara online bagi ASN Kelurahan Pager untuk mempercepat proses administrasi dan transparansi layanan.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Sistem Penyusunan & Arsip Keputusan Elektronik Kelurahan Pager (SIPAKEM)</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Sistem informasi pelayanan pembuatan Surat Keputusan (SK) secara online bagi ASN Kelurahan Pager untuk mempercepat proses administrasi dan transparansi layanan.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">E-Government</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Layanan SK</span>
@@ -311,16 +288,14 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://kelurahanpagerpky-app.github.io/sk-sipakem/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://kelurahanpagerpky-app.github.io/sk-sipakem/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Project 4 -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -330,12 +305,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kec. Maliku
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Poslap Karhutla Kecamatan Maliku - Kabupaten Pulang Pisau
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Dashboard operasional pos lapangan (Poslap) terpadu tingkat kecamatan untuk koordinasi cepat penanganan darurat dan monitoring titik api wilayah Maliku.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Poslap Karhutla Kecamatan Maliku - Kabupaten Pulang Pisau</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Dashboard operasional pos lapangan (Poslap) terpadu tingkat kecamatan untuk koordinasi cepat penanganan darurat dan monitoring titik api wilayah Maliku.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Tactical Map</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Poslap Integration</span>
@@ -344,16 +315,14 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://mhc-media.github.io/poslap-karhutla-maliku/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://mhc-media.github.io/poslap-karhutla-maliku/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Project 5: SIMADU Pager -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <!-- Project 5 -->
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -363,12 +332,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kelurahan Pager
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Sistem Informasi Manajemen Terpadu Kelurahan Pager (SIMADU)
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Portal layanan dan manajemen administrasi terpadu Kelurahan Pager untuk memudahkan akses informasi serta integrasi layanan digital bagi masyarakat dan pegawai.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Sistem Informasi Manajemen Terpadu Kelurahan Pager (SIMADU)</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Portal layanan dan manajemen administrasi terpadu Kelurahan Pager untuk memudahkan akses informasi serta integrasi layanan digital bagi masyarakat dan pegawai.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">E-Government</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Portal Terpadu</span>
@@ -377,49 +342,41 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://s.id/simadu-pager" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://s.id/simadu-pager" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Project 6: SIPT Pager -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <!-- Project 6: SIPETA PAGER -->
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
-                                    <i data-lucide="database" class="w-3 h-3"></i> Sistem Informasi
+                                    <i data-lucide="map" class="w-3 h-3"></i> Pemetaan & Pertanahan
                                 </span>
                                 <span class="text-xs font-mono text-gray-400 flex items-center gap-1">
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kelurahan Pager
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Sistem Informasi Pelayanan Terpadu Kelurahan Pager (SIPT)
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Platform pengelolaan data dan pelayanan publik terpadu di lingkungan Kelurahan Pager untuk meningkatkan efisiensi kerja dan akurasi pelaporan.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">SIPETA PAGER — Sistem Informasi Pemetaan & Inventarisasi Tanah</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Platform pemetaan spasial dan inventarisasi data pertanahan di lingkungan Kelurahan Pager untuk mendukung tertib administrasi, validasi lokasi, dan pelaporan.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
-                                <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">E-Government</span>
-                                <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Pelayanan Publik</span>
+                                <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">GIS Pertanahan</span>
+                                <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Inventarisasi Tanah</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Web App</span>
                             </div>
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://kel-pager.palangkaraya.go.id/sipt-pager" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://kel-pager.palangkaraya.go.id/sipeta-pager" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Project 7: SI-KAS -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <!-- Project 7 -->
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -429,12 +386,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kelurahan Pager
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Sistem Informasi Pengelolaan Kas Kelurahan Pager (SI-KAS)
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Aplikasi pencatatan, pemantauan, dan pelaporan arus kas operasional Kelurahan Pager secara transparan, rapi, dan akuntabel.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Sistem Informasi Pengelolaan Kas Kelurahan Pager (SI-KAS)</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Aplikasi pencatatan, pemantauan, dan pelaporan arus kas operasional Kelurahan Pager secara transparan, rapi, dan akuntabel.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Manajemen Kas</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Transparansi</span>
@@ -443,16 +396,14 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://kel-pager.palangkaraya.go.id/si-kas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://kel-pager.palangkaraya.go.id/si-kas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Project 8: SI-SURAT -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <!-- Project 8 -->
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -462,12 +413,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kelurahan Pager
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Sistem Informasi Administrasi Persuratan (SI-SURAT)
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Sistem pengelolaan surat masuk, surat keluar, penomoran otomatis, dan pengarsipan digital guna mempercepat tata naskah dinas Kelurahan Pager.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Sistem Informasi Administrasi Persuratan (SI-SURAT)</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Sistem pengelolaan surat masuk, surat keluar, penomoran otomatis, dan pengarsipan digital guna mempercepat tata naskah dinas Kelurahan Pager.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">E-Office</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Arsip Digital</span>
@@ -476,16 +423,14 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://kel-pager.palangkaraya.go.id/si-surat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://kel-pager.palangkaraya.go.id/si-surat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Project 9: SI-ST -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <!-- Project 9 -->
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -495,12 +440,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kelurahan Pager
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Sistem Informasi Surat Tugas Elektronik (SI-ST)
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Aplikasi penerbitan, penomoran, dan dokumentasi Surat Tugas (ST) pegawai Kelurahan Pager secara cepat, terstruktur, dan terarsip dengan baik.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Sistem Informasi Surat Tugas Elektronik (SI-ST)</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Aplikasi penerbitan, penomoran, dan dokumentasi Surat Tugas (ST) pegawai Kelurahan Pager secara cepat, terstruktur, dan terarsip dengan baik.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Surat Tugas</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Otomatisasi</span>
@@ -509,16 +450,14 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://kel-pager.palangkaraya.go.id/si-st" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://kel-pager.palangkaraya.go.id/si-st" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Project 10: Spesimen TTD -->
-                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300 glow-effect">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition"></div>
+                    <!-- Project 10 -->
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
                         <div class="space-y-4 relative z-10">
                             <div class="flex justify-between items-start">
                                 <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
@@ -528,12 +467,8 @@
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kelurahan Pager
                                 </span>
                             </div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
-                                Sistem Spesimen Tanda Tangan Digital Kelurahan Pager
-                            </h4>
-                            <p class="text-xs text-text-muted leading-relaxed">
-                                Layanan pengelolaan dan verifikasi spesimen tanda tangan pejabat di lingkungan Kelurahan Pager untuk mendukung validitas dan keabsahan dokumen dinas.
-                            </p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Sistem Spesimen Tanda Tangan Digital Kelurahan Pager</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Layanan pengelolaan dan verifikasi spesimen tanda tangan pejabat di lingkungan Kelurahan Pager untuk mendukung validitas dan keabsahan dokumen dinas.</p>
                             <div class="flex flex-wrap gap-1.5 pt-2">
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Verifikasi</span>
                                 <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Spesimen TTD</span>
@@ -542,32 +477,56 @@
                         </div>
                         <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
                             <span class="text-[11px] font-mono text-gray-500">Production Release</span>
-                            <a href="https://kel-pager.palangkaraya.go.id/spesimen-ttd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10 active:scale-95">
-                                <span>Buka Project</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <a href="https://kel-pager.palangkaraya.go.id/spesimen-ttd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </div>
-                    
+
+                    <!-- Project 11: GIS Pager -->
+                    <div class="bg-surface-card border border-accent-border rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all duration-300">
+                        <div class="space-y-4 relative z-10">
+                            <div class="flex justify-between items-start">
+                                <span class="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono font-bold rounded-lg flex items-center gap-1.5">
+                                    <i data-lucide="compass" class="w-3 h-3"></i> GIS Spasial
+                                </span>
+                                <span class="text-xs font-mono text-gray-400 flex items-center gap-1">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Kelurahan Pager
+                                </span>
+                            </div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug m-0">Sistem Informasi Geografis Kelurahan Pager (GIS Pager)</h4>
+                            <p class="text-xs text-text-muted leading-relaxed m-0">Peta digital interaktif untuk visualisasi titik layanan publik, infrastruktur, dan sebaran spasial di wilayah Kelurahan Pager, Kecamatan Rakumpit.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Leaflet GIS</span>
+                                <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Interactive Map</span>
+                                <span class="px-2 py-0.5 bg-surface-bg border border-accent-border text-[10px] font-mono rounded text-gray-300">Web App</span>
+                            </div>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-accent-border/60 flex items-center justify-between relative z-10">
+                            <span class="text-[11px] font-mono text-gray-500">Production Release</span>
+                            <a href="https://kelurahanpagerpky-app.github.io/gis-pager/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-surface-bg font-bold text-xs rounded-xl transition-all shadow-lg shadow-primary/10">
+                                <span>Buka Project</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </section>
             
             <!-- Section 1: Identitas Diri -->
-            <section class="cv-section space-y-6" data-category="pribadi" id="section-pribadi">
+            <section class="wp-cv-section space-y-6" data-category="pribadi">
                 <div class="flex items-center gap-3">
                     <div class="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
                         <i data-lucide="user" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono">I. Identitas Diri & Data Pribadi</h3>
-                        <p class="text-xs text-text-muted">Informasi demografi dan keterangan pribadi pegawai</p>
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono m-0">I. Identitas Diri & Data Pribadi</h3>
+                        <p class="text-xs text-text-muted m-0">Informasi demografi dan keterangan pribadi pegawai</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Card 1: Data Pokok -->
                     <div class="modern-card glass-panel p-6 rounded-2xl space-y-4 shadow-xl">
-                        <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2 border-b border-accent-border pb-3">
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2 border-b border-accent-border pb-3 m-0">
                             <i data-lucide="info" class="w-4 h-4 text-primary"></i> Keterangan Utama
                         </h4>
                         <div class="space-y-3 text-xs">
@@ -590,9 +549,8 @@
                         </div>
                     </div>
 
-                    <!-- Card 2: Kontak & Fisik -->
                     <div class="modern-card glass-panel p-6 rounded-2xl space-y-4 shadow-xl">
-                        <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2 border-b border-accent-border pb-3">
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2 border-b border-accent-border pb-3 m-0">
                             <i data-lucide="contact" class="w-4 h-4 text-primary"></i> Alamat & Karakteristik
                         </h4>
                         <div class="space-y-3 text-xs">
@@ -614,91 +572,85 @@
             </section>
 
             <!-- Section 2: Pendidikan Umum -->
-            <section class="cv-section space-y-6" data-category="pendidikan" id="section-pendidikan">
+            <section class="wp-cv-section space-y-6" data-category="pendidikan">
                 <div class="flex items-center gap-3">
                     <div class="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
                         <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono">II. Riwayat Pendidikan Umum</h3>
-                        <p class="text-xs text-text-muted">Jenjang pendidikan formal dari tingkat dasar hingga perguruan tinggi</p>
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono m-0">II. Riwayat Pendidikan Umum</h3>
+                        <p class="text-xs text-text-muted m-0">Jenjang pendidikan formal dari tingkat dasar hingga perguruan tinggi</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- S1 Card -->
-                    <div class="modern-card glass-panel p-5 rounded-2xl space-y-4 border-l-4 border-l-primary relative overflow-hidden shadow-xl">
+                    <div class="modern-card glass-panel p-5 rounded-2xl space-y-4 border-l-4 border-l-primary shadow-xl">
                         <div class="flex justify-between items-start">
                             <span class="px-2.5 py-1 bg-primary/10 text-primary font-mono text-[10px] font-extrabold rounded-lg border border-primary/20">S-1</span>
                             <span class="text-xs font-mono font-bold text-primary">Lulus 2018</span>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-white tracking-tight">Universitas Palangkaraya</h4>
-                            <p class="text-xs text-text-muted mt-1 font-mono">Teknik Informatika</p>
+                            <h4 class="text-sm font-bold text-white tracking-tight m-0">Universitas Palangkaraya</h4>
+                            <p class="text-xs text-text-muted mt-1 font-mono m-0">Teknik Informatika</p>
                         </div>
                     </div>
 
-                    <!-- SLTA Card -->
-                    <div class="modern-card glass-panel p-5 rounded-2xl space-y-4 border-l-4 border-l-neutral-700 relative overflow-hidden shadow-xl">
+                    <div class="modern-card glass-panel p-5 rounded-2xl space-y-4 border-l-4 border-l-neutral-700 shadow-xl">
                         <div class="flex justify-between items-start">
                             <span class="px-2.5 py-1 bg-neutral-800 text-gray-300 font-mono text-[10px] font-extrabold rounded-lg border border-neutral-700">SLTA</span>
                             <span class="text-xs font-mono font-bold text-gray-400">Lulus 2014</span>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-white tracking-tight">SMAN 1 Pulau Malan</h4>
-                            <p class="text-xs text-text-muted mt-1 font-mono">Jurusan IPA</p>
+                            <h4 class="text-sm font-bold text-white tracking-tight m-0">SMAN 1 Pulau Malan</h4>
+                            <p class="text-xs text-text-muted mt-1 font-mono m-0">Jurusan IPA</p>
                         </div>
                     </div>
 
-                    <!-- SLTP Card -->
-                    <div class="modern-card glass-panel p-5 rounded-2xl space-y-4 border-l-4 border-l-neutral-700 relative overflow-hidden shadow-xl">
+                    <div class="modern-card glass-panel p-5 rounded-2xl space-y-4 border-l-4 border-l-neutral-700 shadow-xl">
                         <div class="flex justify-between items-start">
                             <span class="px-2.5 py-1 bg-neutral-800 text-gray-300 font-mono text-[10px] font-extrabold rounded-lg border border-neutral-700">SLTP</span>
                             <span class="text-xs font-mono font-bold text-gray-400">Lulus 2011</span>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-white tracking-tight">SMPN 1 Pulau Malan</h4>
-                            <p class="text-xs text-text-muted mt-1 font-mono">Pendidikan Menengah Pertama</p>
+                            <h4 class="text-sm font-bold text-white tracking-tight m-0">SMPN 1 Pulau Malan</h4>
+                            <p class="text-xs text-text-muted mt-1 font-mono m-0">Pendidikan Menengah Pertama</p>
                         </div>
                     </div>
 
-                    <!-- SD Card -->
-                    <div class="modern-card glass-panel p-5 rounded-2xl space-y-4 border-l-4 border-l-neutral-700 relative overflow-hidden shadow-xl">
+                    <div class="modern-card glass-panel p-5 rounded-2xl space-y-4 border-l-4 border-l-neutral-700 shadow-xl">
                         <div class="flex justify-between items-start">
                             <span class="px-2.5 py-1 bg-neutral-800 text-gray-300 font-mono text-[10px] font-extrabold rounded-lg border border-neutral-700">SD</span>
                             <span class="text-xs font-mono font-bold text-gray-400">Lulus 2008</span>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-white tracking-tight">SDN Kuluk Bali</h4>
-                            <p class="text-xs text-text-muted mt-1 font-mono">Pendidikan Dasar</p>
+                            <h4 class="text-sm font-bold text-white tracking-tight m-0">SDN Kuluk Bali</h4>
+                            <p class="text-xs text-text-muted mt-1 font-mono m-0">Pendidikan Dasar</p>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- Section 3 & 4: Jabatan ASN & Pengalaman Kerja -->
-            <section class="cv-section space-y-6" data-category="jabatan" id="section-jabatan">
+            <section class="wp-cv-section space-y-6" data-category="jabatan">
                 <div class="flex items-center gap-3">
                     <div class="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
                         <i data-lucide="briefcase" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono">III & IV. Riwayat Jabatan ASN & Pengalaman Profesional</h3>
-                        <p class="text-xs text-text-muted">Rekam jejak pengabdian struktural ASN dan pengalaman korporasi</p>
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono m-0">III & IV. Riwayat Jabatan ASN & Pengalaman Profesional</h3>
+                        <p class="text-xs text-text-muted m-0">Rekam jejak pengabdian struktural ASN dan pengalaman korporasi</p>
                     </div>
                 </div>
 
-                <!-- ASN Position Card -->
                 <div class="modern-card glass-panel p-6 rounded-2xl relative overflow-hidden shadow-xl border-l-4 border-primary">
-                    <div class="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
                         <div class="space-y-2">
                             <div class="flex items-center gap-3">
                                 <span class="px-2.5 py-0.5 text-[10px] bg-primary text-neutral-950 font-mono font-extrabold rounded-full">JABATAN AKTIF</span>
                                 <span class="text-xs text-primary font-mono">TMT: 01 April 2025</span>
                             </div>
-                            <h4 class="text-base sm:text-lg font-extrabold text-white">Penata Kelola Sistem dan Teknologi Informasi</h4>
-                            <p class="text-xs text-text-muted flex items-center gap-1.5 font-medium">
+                            <h4 class="text-base sm:text-lg font-extrabold text-white m-0">Penata Kelola Sistem dan Teknologi Informasi</h4>
+                            <p class="text-xs text-text-muted flex items-center gap-1.5 font-medium m-0">
                                 <i data-lucide="landmark" class="w-3.5 h-3.5 text-primary"></i> Pemerintah Kota Palangka Raya
                             </p>
                         </div>
@@ -710,93 +662,75 @@
                     </div>
                 </div>
 
-                <!-- Non-ASN Experience Cards Grid -->
                 <div class="space-y-3 pt-2">
-                    <h4 class="text-xs font-bold text-text-muted uppercase tracking-wider font-mono">Pengalaman Kerja Sebelumnya (Non-ASN)</h4>
-                    
+                    <h4 class="text-xs font-bold text-text-muted uppercase tracking-wider font-mono m-0">Pengalaman Kerja Sebelumnya (Non-ASN)</h4>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Exp 1 -->
-                        <div class="modern-card glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1">
-                                <div class="flex justify-between items-start">
-                                    <h5 class="text-xs font-bold text-white">Junior Associate Mantri</h5>
-                                    <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Juli 2023 - Des 2024</span>
-                                </div>
-                                <p class="text-[11px] text-primary font-medium">BRI Unit Bahaur</p>
-                                <p class="text-[11px] text-text-muted">PT. Bank Rakyat Indonesia (Persero) Tbk. • KC Kuala Kapuas</p>
+                        <div class="modern-card glass-panel p-5 rounded-2xl space-y-1">
+                            <div class="flex justify-between items-start">
+                                <h5 class="text-xs font-bold text-white m-0">Junior Associate Mantri</h5>
+                                <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Juli 2023 - Des 2024</span>
                             </div>
+                            <p class="text-[11px] text-primary font-medium m-0">BRI Unit Bahaur</p>
+                            <p class="text-[11px] text-text-muted m-0">PT. Bank Rakyat Indonesia (Persero) Tbk. • KC Kuala Kapuas</p>
                         </div>
 
-                        <!-- Exp 2 -->
-                        <div class="modern-card glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1">
-                                <div class="flex justify-between items-start">
-                                    <h5 class="text-xs font-bold text-white">Customer Service</h5>
-                                    <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Feb 2023 - Juni 2023</span>
-                                </div>
-                                <p class="text-[11px] text-primary font-medium">BRI Unit Tumbang Samba</p>
-                                <p class="text-[11px] text-text-muted">PT. Bank Rakyat Indonesia (Persero) Tbk. • KC Palangka Raya</p>
+                        <div class="modern-card glass-panel p-5 rounded-2xl space-y-1">
+                            <div class="flex justify-between items-start">
+                                <h5 class="text-xs font-bold text-white m-0">Customer Service</h5>
+                                <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Feb 2023 - Juni 2023</span>
                             </div>
+                            <p class="text-[11px] text-primary font-medium m-0">BRI Unit Tumbang Samba</p>
+                            <p class="text-[11px] text-text-muted m-0">PT. Bank Rakyat Indonesia (Persero) Tbk. • KC Palangka Raya</p>
                         </div>
 
-                        <!-- Exp 3 -->
-                        <div class="modern-card glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1">
-                                <div class="flex justify-between items-start">
-                                    <h5 class="text-xs font-bold text-white">Customer Service</h5>
-                                    <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Jan 2022 - Feb 2023</span>
-                                </div>
-                                <p class="text-[11px] text-primary font-medium">BRI Unit Tumbang Talaken</p>
-                                <p class="text-[11px] text-text-muted">PT. Bank Rakyat Indonesia (Persero) Tbk. • KC Palangka Raya</p>
+                        <div class="modern-card glass-panel p-5 rounded-2xl space-y-1">
+                            <div class="flex justify-between items-start">
+                                <h5 class="text-xs font-bold text-white m-0">Customer Service</h5>
+                                <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Jan 2022 - Feb 2023</span>
                             </div>
+                            <p class="text-[11px] text-primary font-medium m-0">BRI Unit Tumbang Talaken</p>
+                            <p class="text-[11px] text-text-muted m-0">PT. Bank Rakyat Indonesia (Persero) Tbk. • KC Palangka Raya</p>
                         </div>
 
-                        <!-- Exp 4 -->
-                        <div class="modern-card glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1">
-                                <div class="flex justify-between items-start">
-                                    <h5 class="text-xs font-bold text-white">Brilian Internship Program (CS)</h5>
-                                    <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Maret 2020 - Jan 2022</span>
-                                </div>
-                                <p class="text-[11px] text-primary font-medium">BRI Unit Kereng Pangi</p>
-                                <p class="text-[11px] text-text-muted">PT. Bank Rakyat Indonesia (Persero) Tbk. • KC Palangka Raya</p>
+                        <div class="modern-card glass-panel p-5 rounded-2xl space-y-1">
+                            <div class="flex justify-between items-start">
+                                <h5 class="text-xs font-bold text-white m-0">Brilian Internship Program (CS)</h5>
+                                <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Maret 2020 - Jan 2022</span>
                             </div>
+                            <p class="text-[11px] text-primary font-medium m-0">BRI Unit Kereng Pangi</p>
+                            <p class="text-[11px] text-text-muted m-0">PT. Bank Rakyat Indonesia (Persero) Tbk. • KC Palangka Raya</p>
                         </div>
 
-                        <!-- Exp 5 -->
-                        <div class="modern-card glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-3 md:col-span-2">
-                            <div class="space-y-1">
-                                <div class="flex justify-between items-start">
-                                    <h5 class="text-xs font-bold text-white">Laboran Komputer & Tenaga Pendidik (TIK, Sejarah, BK)</h5>
-                                    <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Juli 2019 - Maret 2020</span>
-                                </div>
-                                <p class="text-[11px] text-text-muted">SMA Negeri 1 Pulau Malan</p>
+                        <div class="modern-card glass-panel p-5 rounded-2xl space-y-1 md:col-span-2">
+                            <div class="flex justify-between items-start">
+                                <h5 class="text-xs font-bold text-white m-0">Laboran Komputer & Tenaga Pendidik (TIK, Sejarah, BK)</h5>
+                                <span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Juli 2019 - Maret 2020</span>
                             </div>
+                            <p class="text-[11px] text-text-muted m-0">SMA Negeri 1 Pulau Malan</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 5 & 6: Diklat Kedinasan & Sertifikasi Teknis -->
-            <section class="cv-section space-y-6" data-category="diklat" id="section-diklat">
+            <!-- Section 5 & 6: Diklat & Sertifikasi -->
+            <section class="wp-cv-section space-y-6" data-category="diklat">
                 <div class="flex items-center gap-3">
                     <div class="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
                         <i data-lucide="award" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono">V & VI. Pendidikan Kedinasan & Kompetensi Teknis / Sertifikasi</h3>
-                        <p class="text-xs text-text-muted">Latsar CPNS dan puluhan diklat digital terverifikasi Komdigi & LAN RI</p>
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-primary font-mono m-0">V & VI. Pendidikan Kedinasan & Kompetensi Teknis / Sertifikasi</h3>
+                        <p class="text-xs text-text-muted m-0">Latsar CPNS dan puluhan diklat digital terverifikasi Komdigi & LAN RI</p>
                     </div>
                 </div>
 
-                <!-- Latsar Highlight Card -->
                 <div class="modern-card glass-panel p-6 rounded-2xl relative overflow-hidden shadow-xl bg-gradient-to-r from-neutral-900 to-neutral-950 border-primary/30">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div class="space-y-2">
                             <span class="px-2.5 py-0.5 bg-primary/10 text-primary font-mono text-[10px] font-bold rounded border border-primary/20">Prajabatan Wajib ASN</span>
-                            <h4 class="text-sm sm:text-base font-bold text-white">Pelatihan Dasar (Latsar) CPNS Angkatan III</h4>
-                            <p class="text-xs text-text-muted">Badan Pengembangan Sumber Daya Manusia Provinsi Kalimantan Tengah</p>
-                            <p class="text-[11px] font-mono text-gray-400">STTPL: 00004190/LATSAR CPNS III/6700/ • Tanggal: 19 September 2025</p>
+                            <h4 class="text-sm sm:text-base font-bold text-white m-0">Pelatihan Dasar (Latsar) CPNS Angkatan III</h4>
+                            <p class="text-xs text-text-muted m-0">Badan Pengembangan Sumber Daya Manusia Provinsi Kalimantan Tengah</p>
+                            <p class="text-[11px] font-mono text-gray-400 m-0">STTPL: 00004190/LATSAR CPNS III/6700/ • Tanggal: 19 September 2025</p>
                         </div>
                         <div class="bg-neutral-900 border border-accent-border px-4 py-3 rounded-xl text-center shrink-0 min-w-[110px]">
                             <span class="block text-base font-extrabold font-mono text-primary">647 Jam</span>
@@ -805,750 +739,173 @@
                     </div>
                 </div>
 
-                <!-- Search Filter for Certifications -->
                 <div class="space-y-4 pt-2">
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <h4 class="text-xs font-bold text-text-muted uppercase tracking-wider font-mono">Daftar Sertifikasi & Kursus Informal (48 Modul Terverifikasi)</h4>
+                        <h4 class="text-xs font-bold text-text-muted uppercase tracking-wider font-mono m-0">Daftar Sertifikasi & Kursus Informal (48 Modul Terverifikasi)</h4>
                         <div class="relative w-full sm:w-72">
                             <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="certSearch" onkeyup="searchCertificates()" placeholder="Cari sertifikat atau topik..." class="w-full bg-neutral-900/80 border border-accent-border text-xs rounded-xl pl-9 pr-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-all">
+                            <input type="text" id="wpCertSearch" onkeyup="wpCvSearchCertificates()" placeholder="Cari sertifikat atau topik..." class="w-full bg-neutral-900/80 border border-accent-border text-xs rounded-xl pl-9 pr-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-all">
                         </div>
                     </div>
 
-                    <!-- Certification Cards Grid (Fully Rendered) -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="certGrid">
-                        
-                        <!-- Cert 1 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#01</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Pengantar Sistem Pemerintahan Berbasis Elektronik (SPBE)</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Aparatur Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 22998231320-15928/MS/BLSDM.KOMINFO/2025</p>
-                        </div>
-
-                        <!-- Cert 2 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">1 Jam / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#02</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Introduction to Cloud Computing</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2299864850-13946/MS/BLSDM.Komdigi/2025</p>
-                        </div>
-
-                        <!-- Cert 3 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#03</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Sosialisasi Pengembangan Kompetensi IP-ASN Kota Palangka Raya</h5>
-                                <p class="text-[11px] text-text-muted">BKPSDM Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 893.4/905/BKPSDM.PKA.02/IV/2025</p>
-                        </div>
-
-                        <!-- Cert 4 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">1 Jam / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#04</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Pengenalan Data Science dan Pemanfaatannya di Berbagai Sektor</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2299818850-16337/MS/BLSDM.KOMINFO/2025</p>
-                        </div>
-
-                        <!-- Cert 5 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">1 Jam / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#05</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Ethical Hacker for Dummies</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 22910030850-11580/MS/BLSDM.KOMINFO/2025</p>
-                        </div>
-
-                        <!-- Cert 6 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#06</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Webinar AI dan Pemerintah Digital: Menyiapkan Daerah Menghadapi Era Layanan Publik Berbasis Data</h5>
-                                <p class="text-[11px] text-text-muted">PPID By SUHU</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: SUHU-26069120</p>
-                        </div>
-
-                        <!-- Cert 7 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#07</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Kebijakan Pelayanan Publik: Tantangan dan Peluang di Era Digital</h5>
-                                <p class="text-[11px] text-text-muted">Lembaga Administrasi Negara</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2990/P.3/KD1.02</p>
-                        </div>
-
-                        <!-- Cert 8 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#08</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Audit Sistem Kearsipan Internal Pemerintah Kota Palangka Raya 2025</h5>
-                                <p class="text-[11px] text-text-muted">Dinas Perpustakaan dan Kearsipan Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 895.3/0561/BANGKOM-ASN/2025</p>
-                        </div>
-
-                        <!-- Cert 9 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">19 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#09</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Fundamental AI - DEX - Huawei - NDTA DTS 2026</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Talenta Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 21212611840-67/DTA/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 10 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">8 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#10</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Cloud Essentials CA - DEX - AWS - NDTA DTS 2026</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Talenta Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 21212374840-445/DTA/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 11 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">31 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#11</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Associate Data Scientist + Python - NDTA DTS 2026</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Talenta Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 21211993840-6295/DTA/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 12 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">4 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#12</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Penyelamatan dan Penanganan Arsip Terdampak Bencana</h5>
-                                <p class="text-[11px] text-text-muted">Arsip Nasional Republik Indonesia</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: KN.02.041//2026</p>
-                        </div>
-
-                        <!-- Cert 13 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">1 Jam / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#13</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Introduction to Cyber Security and Career Awareness</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2299734850-23716/MS/BLSDM.Komdigi/2025</p>
-                        </div>
-
-                        <!-- Cert 14 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">2 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#14</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Konsep Pemrograman</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2299793850-11866/MS/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 15 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">1 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#15</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Pengenalan Internet of Things: Konsep, Teknologi, dan Aplikasi</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2299806850-4131/MS/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 16 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">2 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#16</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Membangun Lab Virtual & Dasar Linux</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2299809850-2586/MS/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 17 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#17</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Peran Strategis SDM ASN dalam Transformasi SPBE 2026</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: SUHU-26012307</p>
-                        </div>
-
-                        <!-- Cert 18 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#18</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Manajemen ASN: Implementasi Meritokrasi & Manajemen Talenta</h5>
-                                <p class="text-[11px] text-text-muted">Lembaga Administrasi Negara</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2662/P.3/KDI/922</p>
-                        </div>
-
-                        <!-- Cert 19 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">4 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#19</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Pembinaan Tata Kelola Data Sektoral Tingkat Kecamatan</h5>
-                                <p class="text-[11px] text-text-muted">Badan Pusat Statistik Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: B76-/62710/ES.000/2026</p>
-                        </div>
-
-                        <!-- Cert 20 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">4 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#20</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Adaptive Public Leadership</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 1822/Dep.5DPP.APWI-/II/2026</p>
-                        </div>
-
-                        <!-- Cert 21 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">4 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#21</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Transformasi Pelayanan Publik Digital</h5>
-                                <p class="text-[11px] text-text-muted">BPSDM Provinsi Kaltim & Pusjar SKPP LAN RI</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 000.7.5.6 03664-2026_BPSDM-III</p>
-                        </div>
-
-                        <!-- Cert 22 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">2 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#22</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Penguatan Meritokrasi Instansi Pemerintah (ASN Corporate University)</h5>
-                                <p class="text-[11px] text-text-muted">ASN Corporate University bersama PPID by SUHU</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: SUHU-26023306</p>
-                        </div>
-
-                        <!-- Cert 23 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#23</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Relaksasi Rekognisi Pembelajaran Lampau (RPL)</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pembelajaran dan Strategi Kebijakan Pelayanan Publik-LAN</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 13290/P.3/KDI.02/2026</p>
-                        </div>
-
-                        <!-- Cert 24 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">2 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#24</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Statistik Sektoral 2026: Era Satu Data & AI</h5>
-                                <p class="text-[11px] text-text-muted">PPID by SUHU</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: SUHU-26057075</p>
-                        </div>
-
-                        <!-- Cert 25 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">4 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#25</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Kompetensi dan Integritas ASN: Fondasi Utama Smart Governance</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pembelajaran dan Strategi Kebijakan Pelayanan Publik-LAN</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 38544/P.3/KDI.02/2026</p>
-                        </div>
-
-                        <!-- Cert 26 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">2 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#26</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Webinar Statistik Sektoral 2026 (Evidence Based)</h5>
-                                <p class="text-[11px] text-text-muted">PPID by SUHU</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: SUHU-26057075</p>
-                        </div>
-
-                        <!-- Cert 27 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">2 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#27</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Peran ASN Dalam Membangun Citra Lembaga Melalui Konten Kreatif</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2299828850-10202/MS/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 28 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">3 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#28</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">AI untuk Debottlenecking Perizinan Berusaha GTA DTS 2026</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 199126001320-/GTA/BLSDM.Komdigi2026</p>
-                        </div>
-
-                        <!-- Cert 29 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">2 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#29</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Pengantar Mindset Digital 1: Mengubah Masa Depan</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 2299815850-24860/MS/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 30 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">12 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#30</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Fundamental of Associate Network Administrator</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 21212087840-8345/DTA/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 31 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">12 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#31</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Intermediate Associate Network Administrator</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Literasi Digital Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 21212088840-2153/DTA/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 32 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">4 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#32</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">AI Untuk Pencegahan Fraud BPJS Kesehatan GTA DTS 2026</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Aparatur Komdigi</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 199125071320-3234/GTA/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 33 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">10 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#33</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Fundamental Cybersecurity - DEX - Google - Nasional DTA DTS 2026</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Talenta Digital</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 21212830840-13/DTA/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 34 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">9 Jam / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#34</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Pengenalan Dasar Artificial Intelligence - DEX - Google - Nasional DTA DTS 2026</h5>
-                                <p class="text-[11px] text-text-muted">Pusat Pengembangan Talenta Digital</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">No: 21212840480-126/DTA/BLSDM.Komdigi/2026</p>
-                        </div>
-
-                        <!-- Cert 35 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#35</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Monitoring dan Evaluasi Penciptaan Arsip melalui Aplikasi SRIKANDI</h5>
-                                <p class="text-[11px] text-text-muted">Dinas Perpustakaan dan Kearsipan Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 36 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#36</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">BKPSDM Menyapa Sesi VI di Lingkungan Pemerintah Kota Palangka Raya</h5>
-                                <p class="text-[11px] text-text-muted">BKPSDM Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 37 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#37</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Sosialisasi Penguatan Peran dan Sinergi Humas Dalam Publikasi Informasi Publik</h5>
-                                <p class="text-[11px] text-text-muted">Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 38 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#38</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">BKN Menyapa ASN Seri 48: "Mengenal Ancaman AI untuk Meningkatkan Kewaspadaan Digital"</h5>
-                                <p class="text-[11px] text-text-muted">Badan Kepegawaian Negara</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 39 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#39</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Bimbingan Teknis Pemanfaatan Data SP4N-LAPOR untuk Perbaikan Kebijakan dan Kualitas Pelayanan Publik</h5>
-                                <p class="text-[11px] text-text-muted">Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 40 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#40</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Sosialisasi SIMATA Sistem Informasi Manajemen Talenta Bagi ASN di wilayah Kecamatan Rakumpit</h5>
-                                <p class="text-[11px] text-text-muted">BKPSDM Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 41 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#41</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Fasilitasi pemeliharaan arsip Aktif melalui Aplikasi SRIKANDI</h5>
-                                <p class="text-[11px] text-text-muted">Dinas Perpustakaan dan Kearsipan Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 42 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#42</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">FGD Penguatan Tata Kelola dan Responsivitas Pelayanan Pengaduan Masyarakat melalui SP4N-LAPOR</h5>
-                                <p class="text-[11px] text-text-muted">Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 43 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#43</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Bimbingan Teknis Pengelolaan Arsip Dinamis bagi Perangkat Daerah, BUMD, Ormas, dan Orpol</h5>
-                                <p class="text-[11px] text-text-muted">Dinas Perpustakaan dan Kearsipan Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 44 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#44</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Bimbingan Teknis Peningkatan Kapasitas Pejabat Pengelola Informasi dan Dokumentasi (PPID) 2026</h5>
-                                <p class="text-[11px] text-text-muted">Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 45 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2026</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#45</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Webinar Jurnal Government (JaGo): Mewujudkan Sistem Merit ASN Berbasis Data</h5>
-                                <p class="text-[11px] text-text-muted">PPID by SUHU</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 46 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#46</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Seminar Hasil Wawancara Sejarah Lisan Bung Hatta</h5>
-                                <p class="text-[11px] text-text-muted">Arsip Nasional Republik Indonesia</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 47 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Kursus / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#47</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Pengembangan Kompetensi sebagai Salah Satu Upaya Peningkatan Nilai Indeks Profesionalitas ASN</h5>
-                                <p class="text-[11px] text-text-muted">BKPSDM Kota Palangka Raya</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
-                        <!-- Cert 48 -->
-                        <div class="cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">Micro Skill / 2025</span>
-                                    <span class="text-[10px] font-mono text-gray-500">#48</span>
-                                </div>
-                                <h5 class="text-xs font-bold text-white line-clamp-2">Keamanan Informasi (Micro Skill)</h5>
-                                <p class="text-[11px] text-text-muted">Kementerian Komunikasi dan Digital</p>
-                            </div>
-                            <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50">Sumber: CV ASN BKN</p>
-                        </div>
-
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="wpCertGrid">
+                        <!-- Card di-render otomatis oleh script di bawah agar kode tetap rapi & ringan di WordPress -->
                     </div>
                 </div>
             </section>
 
             <!-- Section 7: Penghargaan -->
-            <section class="cv-section space-y-6" data-category="diklat" id="section-prestasi">
+            <section class="wp-cv-section space-y-6" data-category="diklat">
                 <div class="flex items-center gap-3">
                     <div class="p-2.5 rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20">
                         <i data-lucide="trophy" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-amber-400 font-mono">VII. Apresiasi & Penghargaan</h3>
-                        <p class="text-xs text-text-muted">Prestasi akademik dan penghargaan atas kualitas kinerja ASN</p>
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-amber-400 font-mono m-0">VII. Apresiasi & Penghargaan</h3>
+                        <p class="text-xs text-text-muted m-0">Prestasi akademik dan penghargaan atas kualitas kinerja ASN</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Award 1 -->
                     <div class="modern-card glass-panel p-6 rounded-2xl flex items-start gap-4 border-l-4 border-amber-400">
                         <div class="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
                             <i data-lucide="medal" class="w-6 h-6"></i>
                         </div>
                         <div class="space-y-1">
-                            <div class="flex justify-between items-start">
-                                <span class="text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">2013</span>
-                            </div>
-                            <h4 class="text-sm font-bold text-white">Juara 1 Olimpiade Sains Bidang Komputer</h4>
-                            <p class="text-xs text-text-muted">Tingkat Kabupaten Katingan (Masa SMA)</p>
+                            <span class="text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">2013</span>
+                            <h4 class="text-sm font-bold text-white m-0">Juara 1 Olimpiade Sains Bidang Komputer</h4>
+                            <p class="text-xs text-text-muted m-0">Tingkat Kabupaten Katingan (Masa SMA)</p>
                         </div>
                     </div>
 
-                    <!-- Award 2 -->
                     <div class="modern-card glass-panel p-6 rounded-2xl flex items-start gap-4 border-l-4 border-amber-400">
                         <div class="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
                             <i data-lucide="award" class="w-6 h-6"></i>
                         </div>
                         <div class="space-y-1">
-                            <div class="flex justify-between items-start">
-                                <span class="text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">2026</span>
-                            </div>
-                            <h4 class="text-sm font-bold text-white">ASN Peraih Skor DMS Sangat Lengkap</h4>
-                            <p class="text-xs text-text-muted">Kategori Document Management System (DMS) Terbaik oleh BKPSDM Kota Palangka Raya</p>
+                            <span class="text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">2026</span>
+                            <h4 class="text-sm font-bold text-white m-0">ASN Peraih Skor DMS Sangat Lengkap</h4>
+                            <p class="text-xs text-text-muted m-0">Kategori Document Management System (DMS) Terbaik oleh BKPSDM Kota Palangka Raya</p>
                         </div>
                     </div>
                 </div>
             </section>
 
         </div>
-
-    </main>
+    </div>
 
     <!-- Footer -->
-    <footer class="glass-header mt-16 py-8 px-6 lg:px-16 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4">
+    <div class="glass-header mt-12 py-8 px-6 lg:px-12 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4">
         <div class="space-y-1">
-            <span class="text-xs font-mono font-bold text-primary uppercase tracking-widest">SIMPEG DIGITAL</span>
-            <p class="text-[11px] text-text-muted">Memet Hariyadi Christian, S.T © 2026</p>
+            <span class="text-xs font-mono font-bold text-primary uppercase tracking-widest block">SIMPEG DIGITAL</span>
+            <p class="text-[11px] text-text-muted m-0">Memet Hariyadi Christian, S.T © 2026</p>
         </div>
         <div class="text-[10px] font-mono text-gray-500 flex items-center gap-1.5">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-primary"></i> RENDERED WITH LUCIDE & TAILWIND CSS
         </div>
-    </footer>
+    </div>
 
-    <!-- Interactive Client Script -->
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+</div>
 
-        // Filter / Tab Switcher Function
-        function filterSection(category) {
-            // Update active button styles
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-primary', 'text-neutral-950', 'shadow-md');
-                btn.classList.add('bg-surface-card', 'text-gray-300', 'border', 'border-accent-border');
-            });
+<script>
+    (function() {
+        const certs = [
+    ["3 Jam / 2025", "#01", "Pengantar Sistem Pemerintahan Berbasis Elektronik (SPBE)", "Pusat Pengembangan Aparatur Komdigi", "No: 22998231320-15928/MS/BLSDM.KOMINFO/2025"],
+    ["1 Jam / 2025", "#02", "Introduction to Cloud Computing", "Pusat Pengembangan Literasi Digital Komdigi", "No: 2299864850-13946/MS/BLSDM.Komdigi/2025"],
+    ["3 Jam / 2025", "#03", "Sosialisasi Pengembangan Kompetensi IP-ASN Kota Palangka Raya", "BKPSDM Kota Palangka Raya", "No: 893.4/905/BKPSDM.PKA.02/IV/2025"],
+    ["1 Jam / 2025", "#04", "Pengenalan Data Science dan Pemanfaatannya di Berbagai Sektor", "Pusat Pengembangan Literasi Digital Komdigi", "No: 2299818850-16337/MS/BLSDM.KOMINFO/2025"],
+    ["1 Jam / 2025", "#05", "Ethical Hacker for Dummies", "Pusat Pengembangan Literasi Digital Komdigi", "No: 22910030850-11580/MS/BLSDM.KOMINFO/2025"],
+    ["3 Jam / 2025", "#07", "Kebijakan Pelayanan Publik: Tantangan dan Peluang di Era Digital", "Lembaga Administrasi Negara", "No: 2990/P.3/KD1.02"],
+    ["3 Jam / 2025", "#08", "Audit Sistem Kearsipan Internal Pemerintah Kota Palangka Raya 2025", "Dinas Perpustakaan dan Kearsipan Kota Palangka Raya", "No: 895.3/0561/BANGKOM-ASN/2025"],
+    ["1 Jam / 2025", "#13", "Introduction to Cyber Security and Career Awareness", "Pusat Pengembangan Literasi Digital Komdigi", "No: 2299734850-23716/MS/BLSDM.Komdigi/2025"],
+    ["Kursus / 2025", "#46", "Seminar Hasil Wawancara Sejarah Lisan Bung Hatta", "Arsip Nasional Republik Indonesia", "Sumber: CV ASN BKN"],
+    ["Kursus / 2025", "#47", "Pengembangan Kompetensi sebagai Salah Satu Upaya Peningkatan Nilai Indeks Profesionalitas ASN", "BKPSDM Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Micro Skill / 2025", "#48", "Keamanan Informasi (Micro Skill)", "Kementerian Komunikasi dan Digital", "Sumber: CV ASN BKN"],
+    ["3 Jam / 2026", "#06", "Webinar AI dan Pemerintah Digital: Menyiapkan Daerah Menghadapi Era Layanan Publik Berbasis Data", "PPID By SUHU", "No: SUHU-26069120"],
+    ["19 Jam / 2026", "#09", "Fundamental AI - DEX - Huawei - NDTA DTS 2026", "Pusat Pengembangan Talenta Digital Komdigi", "No: 21212611840-67/DTA/BLSDM.Komdigi/2026"],
+    ["8 Jam / 2026", "#10", "Cloud Essentials CA - DEX - AWS - NDTA DTS 2026", "Pusat Pengembangan Talenta Digital Komdigi", "No: 21212374840-445/DTA/BLSDM.Komdigi/2026"],
+    ["31 Jam / 2026", "#11", "Associate Data Scientist + Python - NDTA DTS 2026", "Pusat Pengembangan Talenta Digital Komdigi", "No: 21211993840-6295/DTA/BLSDM.Komdigi/2026"],
+    ["4 Jam / 2026", "#12", "Penyelamatan dan Penanganan Arsip Terdampak Bencana", "Arsip Nasional Republik Indonesia", "No: KN.02.041//2026"],
+    ["2 Jam / 2026", "#14", "Konsep Pemrograman", "Pusat Pengembangan Literasi Digital Komdigi", "No: 2299793850-11866/MS/BLSDM.Komdigi/2026"],
+    ["1 Jam / 2026", "#15", "Pengenalan Internet of Things: Konsep, Teknologi, dan Aplikasi", "Pusat Pengembangan Literasi Digital Komdigi", "No: 2299806850-4131/MS/BLSDM.Komdigi/2026"],
+    ["2 Jam / 2026", "#16", "Membangun Lab Virtual & Dasar Linux", "Pusat Pengembangan Literasi Digital Komdigi", "No: 2299809850-2586/MS/BLSDM.Komdigi/2026"],
+    ["3 Jam / 2026", "#17", "Peran Strategis SDM ASN dalam Transformasi SPBE 2026", "Pusat Pengembangan Literasi Digital Komdigi", "No: SUHU-26012307"],
+    ["3 Jam / 2026", "#18", "Manajemen ASN: Implementasi Meritokrasi & Manajemen Talenta", "Lembaga Administrasi Negara", "No: 2662/P.3/KDI/922"],
+    ["4 Jam / 2026", "#19", "Pembinaan Tata Kelola Data Sektoral Tingkat Kecamatan", "Badan Pusat Statistik Kota Palangka Raya", "No: B76-/62710/ES.000/2026"],
+    ["4 Jam / 2026", "#20", "Adaptive Public Leadership", "Pusat Pengembangan Literasi Digital Komdigi", "No: 1822/Dep.5DPP.APWI-/II/2026"],
+    ["4 Jam / 2026", "#21", "Transformasi Pelayanan Publik Digital", "BPSDM Provinsi Kaltim & Pusjar SKPP LAN RI", "No: 000.7.5.6 03664-2026_BPSDM-III"],
+    ["2 Jam / 2026", "#22", "Penguatan Meritokrasi Instansi Pemerintah (ASN Corporate University)", "ASN Corporate University bersama PPID by SUHU", "No: SUHU-26023306"],
+    ["3 Jam / 2026", "#23", "Relaksasi Rekognisi Pembelajaran Lampau (RPL)", "Pusat Pembelajaran dan Strategi Kebijakan Pelayanan Publik-LAN", "No: 13290/P.3/KDI.02/2026"],
+    ["2 Jam / 2026", "#24", "Statistik Sektoral 2026: Era Satu Data & AI", "PPID by SUHU", "No: SUHU-26057075"],
+    ["4 Jam / 2026", "#25", "Kompetensi dan Integritas ASN: Fondasi Utama Smart Governance", "Pusat Pembelajaran dan Strategi Kebijakan Pelayanan Publik-LAN", "No: 38544/P.3/KDI.02/2026"],
+    ["2 Jam / 2026", "#26", "Webinar Statistik Sektoral 2026 (Evidence Based)", "PPID by SUHU", "No: SUHU-26057075"],
+    ["2 Jam / 2026", "#27", "Peran ASN Dalam Membangun Citra Lembaga Melalui Konten Kreatif", "Pusat Pengembangan Literasi Digital Komdigi", "No: 2299828850-10202/MS/BLSDM.Komdigi/2026"],
+    ["3 Jam / 2026", "#28", "AI untuk Debottlenecking Perizinan Berusaha GTA DTS 2026", "Pusat Pengembangan Literasi Digital Komdigi", "No: 199126001320-/GTA/BLSDM.Komdigi2026"],
+    ["2 Jam / 2026", "#29", "Pengantar Mindset Digital 1: Mengubah Masa Depan", "Pusat Pengembangan Literasi Digital Komdigi", "No: 2299815850-24860/MS/BLSDM.Komdigi/2026"],
+    ["12 Jam / 2026", "#30", "Fundamental of Associate Network Administrator", "Pusat Pengembangan Literasi Digital Komdigi", "No: 21212087840-8345/DTA/BLSDM.Komdigi/2026"],
+    ["12 Jam / 2026", "#31", "Intermediate Associate Network Administrator", "Pusat Pengembangan Literasi Digital Komdigi", "No: 21212088840-2153/DTA/BLSDM.Komdigi/2026"],
+    ["4 Jam / 2026", "#32", "AI Untuk Pencegahan Fraud BPJS Kesehatan GTA DTS 2026", "Pusat Pengembangan Aparatur Komdigi", "No: 199125071320-3234/GTA/BLSDM.Komdigi/2026"],
+    ["10 Jam / 2026", "#33", "Fundamental Cybersecurity - DEX - Google - Nasional DTA DTS 2026", "Pusat Pengembangan Talenta Digital", "No: 21212830840-13/DTA/BLSDM.Komdigi/2026"],
+    ["9 Jam / 2026", "#34", "Pengenalan Dasar Artificial Intelligence - DEX - Google - Nasional DTA DTS 2026", "Pusat Pengembangan Talenta Digital", "No: 21212840480-126/DTA/BLSDM.Komdigi/2026"],
+    ["Kursus / 2026", "#35", "Monitoring dan Evaluasi Penciptaan Arsip melalui Aplikasi SRIKANDI", "Dinas Perpustakaan dan Kearsipan Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#36", "BKPSDM Menyapa Sesi VI di Lingkungan Pemerintah Kota Palangka Raya", "BKPSDM Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#37", "Sosialisasi Penguatan Peran dan Sinergi Humas Dalam Publikasi Informasi Publik", "Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#38", "BKN Menyapa ASN Seri 48: Mengenal Ancaman AI untuk Meningkatkan Kewaspadaan Digital", "Badan Kepegawaian Negara", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#39", "Bimbingan Teknis Pemanfaatan Data SP4N-LAPOR untuk Perbaikan Kebijakan dan Kualitas Pelayanan Publik", "Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#40", "Sosialisasi SIMATA Sistem Informasi Manajemen Talenta Bagi ASN di wilayah Kecamatan Rakumpit", "BKPSDM Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#41", "Fasilitasi pemeliharaan arsip Aktif melalui Aplikasi SRIKANDI", "Dinas Perpustakaan dan Kearsipan Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#42", "FGD Penguatan Tata Kelola dan Responsivitas Pelayanan Pengaduan Masyarakat melalui SP4N-LAPOR", "Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#43", "Bimbingan Teknis Pengelolaan Arsip Dinamis bagi Perangkat Daerah, BUMD, Ormas, dan Orpol", "Dinas Perpustakaan dan Kearsipan Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#44", "Bimbingan Teknis Peningkatan Kapasitas Pejabat Pengelola Informasi dan Dokumentasi (PPID) 2026", "Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Palangka Raya", "Sumber: CV ASN BKN"],
+    ["Kursus / 2026", "#45", "Webinar Jurnal Government (JaGo): Mewujudkan Sistem Merit ASN Berbasis Data", "PPID by SUHU", "Sumber: CV ASN BKN"]
+];
 
-            const activeBtn = document.getElementById(`btn-${category}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-surface-card', 'text-gray-300', 'border', 'border-accent-border');
-                activeBtn.classList.add('bg-primary', 'text-neutral-950', 'shadow-md');
-            }
-
-            // Filter sections
-            const sections = document.querySelectorAll('.cv-section');
-            sections.forEach(sec => {
-                if (category === 'all' || sec.getAttribute('data-category') === category) {
-                    sec.style.display = 'block';
-                } else {
-                    sec.style.display = 'none';
-                }
-            });
+        const grid = document.getElementById('wpCertGrid');
+        if (grid) {
+            grid.innerHTML = certs.map(c => `
+                <div class="wp-cert-card modern-card glass-panel p-4 rounded-xl flex flex-col justify-between space-y-3">
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="text-[10px] font-mono bg-primary/10 text-primary px-2 py-0.5 rounded border border-primary/20">${c[0]}</span>
+                            <span class="text-[10px] font-mono text-gray-500">${c[1]}</span>
+                        </div>
+                        <h5 class="text-xs font-bold text-white line-clamp-2 m-0">${c[2]}</h5>
+                        <p class="text-[11px] text-text-muted m-0">${c[3]}</p>
+                    </div>
+                    <p class="text-[9px] font-mono text-gray-500 truncate pt-2 border-t border-accent-border/50 m-0">${c[4]}</p>
+                </div>
+            `).join('');
         }
 
-        // Search Certificates Function
-        function searchCertificates() {
-            const input = document.getElementById('certSearch').value.toLowerCase();
-            const cards = document.querySelectorAll('.cert-card');
-
-            cards.forEach(card => {
-                const text = card.textContent.toLowerCase();
-                if (text.includes(input)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
         }
-    </script>
-</body>
-</html>
+    })();
+
+    function wpCvFilterSection(category) {
+        const buttons = document.querySelectorAll('#cv-mhc-wp-wrapper .wp-tab-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('bg-primary', 'text-neutral-950', 'shadow-md');
+            btn.classList.add('bg-surface-card', 'text-gray-300', 'border', 'border-accent-border');
+        });
+
+        const activeBtn = document.getElementById(`wp-btn-${category}`);
+        if (activeBtn) {
+            activeBtn.classList.remove('bg-surface-card', 'text-gray-300', 'border', 'border-accent-border');
+            activeBtn.classList.add('bg-primary', 'text-neutral-950', 'shadow-md');
+        }
+
+        const sections = document.querySelectorAll('#cv-mhc-wp-wrapper .wp-cv-section');
+        sections.forEach(sec => {
+            sec.style.display = (category === 'all' || sec.getAttribute('data-category') === category) ? 'block' : 'none';
+        });
+    }
+
+    function wpCvSearchCertificates() {
+        const input = document.getElementById('wpCertSearch').value.toLowerCase();
+        const cards = document.querySelectorAll('#cv-mhc-wp-wrapper .wp-cert-card');
+        cards.forEach(card => {
+            card.style.display = card.textContent.toLowerCase().includes(input) ? 'flex' : 'none';
+        });
+    }
+</script>
